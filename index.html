@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INT182 Final Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">182</div>
+        <div class="brand-meta">
+          <div class="brand-title">INT182</div>
+          <div class="brand-sub">Final Prep</div>
+        </div>
+        <button class="icon-btn" id="theme-toggle-btn" title="สลับโหมดมืด/สว่าง">☀️</button>
+      </div>
+
+      <button class="search-trigger" id="open-search-btn">
+        <span>🔍 ค้นหา...</span>
+        <span class="kbd">Ctrl K</span>
+      </button>
+
+      <nav class="nav-section">
+        <div class="nav-list" id="nav-main"></div>
+      </nav>
+
+      <nav class="nav-section">
+        <div class="nav-group-label">อ.ชาคริดา · 50 ข้อ</div>
+        <div class="nav-list" id="nav-chakarida"></div>
+      </nav>
+
+      <nav class="nav-section">
+        <div class="nav-group-label">อ.พรชัย · 10 ข้อ</div>
+        <div class="nav-list" id="nav-pornchai"></div>
+      </nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="เมนู">☰</button>
+          <div class="topbar-title" id="topbar-title">ภาพรวม</div>
+        </div>
+        <div class="topbar-right" id="topbar-stats"></div>
+      </header>
+
+      <main class="content-wrap" id="content-wrap"></main>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-bar">
+        <span>🔍</span>
+        <input type="text" id="global-search-input" placeholder="ค้นหาสูตร อัลกอริทึม หรือหัวข้อ..." />
+        <button class="icon-btn" id="close-search-btn" title="ปิด">✕</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script src="js/modules_chakarida_1.js"></script>
+  <script src="js/modules_chakarida_2_pornchai.js"></script>
+  <script src="js/quiz_bank.js"></script>
+  <script src="js/cheatsheet_flashcards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
