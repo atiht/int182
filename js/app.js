@@ -1124,12 +1124,16 @@
   function renderCheatSheet(wrap) {
     wrap.innerHTML = `
       <div class="toolbar-row no-print">
-        <span class="pill">A4 · 2 หน้า</span>
-        <button class="btn primary sm" id="print-cs-btn">🖨️ พิมพ์ / PDF</button>
+        <span class="pill">A4 · 2 หน้า (ฉบับสมบูรณ์)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn primary sm" href="INT182_A4_Ultimate_CheatSheet.pdf" target="_blank" style="text-decoration:none;">📄 เปิด PDF พร้อมพิมพ์ (2 หน้าเป๊ะ)</a>
+          <a class="btn ghost sm" href="INT182_A4_Ultimate_CheatSheet.html" target="_blank" style="text-decoration:none;">🖨️ เปิดหน้า HTML A4</a>
+        </div>
       </div>
-      ${window.CHEATSHEET_HTML || ""}
+      <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff;">
+        <iframe src="INT182_A4_Ultimate_CheatSheet.html" style="width:100%;height:82vh;border:none;display:block;" title="INT182 Ultimate A4 Cheat Sheet"></iframe>
+      </div>
     `;
-    document.getElementById("print-cs-btn").onclick = () => window.print();
   }
 
   /* ===================== 8. SEARCH MODAL ===================== */

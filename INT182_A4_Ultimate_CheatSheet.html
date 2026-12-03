@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>INT182 — Ultimate A4 Exam Sheet (2 Pages)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: 'Leelawadee UI', 'IBM Plex Sans Thai', 'Segoe UI', Tahoma, sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+  .toolbar button {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .toolbar button:hover { background: #6366f1; }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 12px auto;
+    background: #ffffff;
+    padding: 5.5mm 6.5mm 5mm 6.5mm;
+    box-shadow: 0 6px 24px rgba(15,23,42,0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Page Banner */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #1e1b4b, #312e81);
+    color: #ffffff;
+    padding: 3.5px 9px;
+    border-radius: 5px;
+    font-size: 8.3pt;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .page-header .sub {
+    font-weight: 500;
+    font-size: 7.1pt;
+    color: #c7d2fe;
+  }
+
+  /* Page 1 balanced readability & full-height utilization */
+  .p1 .chap-head {
+    padding: 2.5px 6px;
+    font-size: 7.8pt;
+  }
+  .p1 .chap-body {
+    padding: 3.5px 6px 4px 6px;
+    font-size: 6.75pt;
+    line-height: 1.24;
+    gap: 2.5px;
+  }
+  .p1 .fbox, .p1 .exbox, .p1 .trap {
+    padding: 2px 5px;
+    font-size: 6.6pt;
+    line-height: 1.22;
+  }
+  .p1 table.mini {
+    font-size: 6.4pt;
+    line-height: 1.19;
+  }
+  .p1 table.mini th, .p1 table.mini td {
+    padding: 1.4px 3.2px;
+  }
+  .p1 .frac {
+    font-size: 6pt;
+  }
+
+  /* 2-Column Main Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    flex: 1;
+    min-height: 0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+    min-width: 0;
+  }
+
+  /* Chapter Card */
+  .chap {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  .chap.grow { flex: 1; }
+
+  .chap-head {
+    padding: 3px 7px;
+    font-size: 8.1pt;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 0.15px;
+  }
+  .chap-head .tag {
+    font-size: 6.7pt;
+    background: rgba(255,255,255,0.2);
+    padding: 0.5px 5px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .c-pornchai { background: #0f766e; }
+  .c-eval     { background: #3730a3; }
+  .c-ai       { background: #1d4ed8; }
+  .c-search   { background: #6d28d9; }
+  .c-ml       { background: #0369a1; }
+  .c-nn       { background: #be123c; }
+  .c-ethics   { background: #b45309; }
+
+  .chap-body {
+    padding: 4px 6px 4.5px 6px;
+    font-size: 7.15pt;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  /* Sub-boxes */
+  .fbox {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 2.5px solid #2563eb;
+    border-radius: 3.5px;
+    padding: 2.5px 5px;
+    font-size: 7pt;
+    line-height: 1.32;
+  }
+  .exbox {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 2.5px solid #ca8a04;
+    border-radius: 3.5px;
+    padding: 2.5px 5px;
+    font-size: 6.95pt;
+    line-height: 1.3;
+  }
+  .trap {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-left: 2.5px solid #e11d48;
+    border-radius: 3.5px;
+    padding: 2px 5px;
+    font-size: 6.95pt;
+    line-height: 1.28;
+  }
+
+  /* Compact Tables */
+  table.mini {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.75pt;
+    line-height: 1.24;
+  }
+  table.mini th, table.mini td {
+    border: 1px solid #cbd5e1;
+    padding: 1.5px 3.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  /* Inline Math & Typography */
+  b, strong { color: #0f172a; font-weight: 700; }
+  .k { color: #1d4ed8; font-weight: 700; }
+  .g { color: #047857; font-weight: 700; }
+  .r { color: #be123c; font-weight: 700; }
+  .code {
+    font-family: Consolas, 'Courier New', monospace;
+    background: #f1f5f9;
+    padding: 0 2.5px;
+    border-radius: 2px;
+    font-size: 6.75pt;
+    color: #0f172a;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 6.3pt;
+    line-height: 1.05;
+    margin: 0 1.5px;
+  }
+  .frac .n {
+    border-bottom: 0.75px solid #0f172a;
+    padding: 0 2px;
+  }
+  .frac .d {
+    padding: 0 2px;
+  }
+  .sep {
+    border-top: 1px dashed #cbd5e1;
+    margin: 1px 0;
+  }
+  ul.tight {
+    padding-left: 11px;
+    margin: 0;
+  }
+  ul.tight li {
+    margin-bottom: 1px;
+  }
+
+  @media print {
+    html, body { background: #ffffff !important; }
+    .toolbar { display: none !important; }
+    .page {
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div><strong>INT182 — Ultimate A4 Exam Cheat Sheet</strong> (ฉบับสมบูรณ์ ครบทั้ง 8 บท + สูตร + ตัวอย่างแทนเลข + 5 จุดเสริมที่ขาดใน Canva)</div>
+  <button onclick="window.print()">🖨️ พิมพ์ / Save PDF (A4 2 หน้า)</button>
+</div>
+
+<!-- ======================= PAGE 1 (CHAPTERS 01-04) ======================= -->
+<div class="page p1">
+  <div class="page-header">
+    <span>INT182 FINAL EXAM SHEET • หน้า 1/2 (บทที่ 01–04)</span>
+    <span class="sub">ปรนัย 60 ข้อ (อ.ชาคริดา 50 + อ.พรชัย 10) • 2 ชม. • A4 2 หน้า (เก็บคืน) • เครื่องคิดเลข • ดิคเล่มห้ามจด</span>
+  </div>
+
+  <div class="grid-2">
+    <!-- LEFT COLUMN PAGE 1: Ch 01 & Ch 02 (Aj. Pornchai) -->
+    <div class="col">
+      <!-- CH 01 -->
+      <div class="chap">
+        <div class="chap-head c-pornchai">
+          <span>01 CLASSIFICATION, DECISION TREES &amp; CLUSTERING</span>
+          <span class="tag">อ.พรชัย (10 ข้อ)</span>
+        </div>
+        <div class="chap-body">
+          <div><b>Parametric</b> (สมมติรูปสมการ): <span class="k">Naive Bayes, Logistic Reg, SVM</span> | <b>Non-parametric</b>: <span class="g">KNN, Decision Tree/RF</span></div>
+          <div><b>ประเภทคลาส:</b> <b>Binary</b> (1 จาก 2) | <b>Multi-class</b> (1 จาก &gt;2 คลาสเท่านั้น) | <b>Multi-label</b> (≥0 ป้ายพร้อมกันใน 1 รูป)</div>
+          <div class="fbox">
+            <b>แปลง Multi-class (N คลาส) → Binary:</b> • <b>OvR (LR):</b> สร้าง <b>N โมเดล</b> (เลือก Prob สูงสุด) • <b>OvO (SVM):</b> สร้าง <b>C(N,2) = N(N−1)/2 โมเดล</b> (โหวตเสียงข้างมาก; N=4→6, N=5→10)
+          </div>
+          <div><b>1) KNN (Supervised, Lazy Learner):</b> เทรน=0 (เก็บข้อมูลไว้ RAM O(ND)), ทำนายช้า! โหวตเสียงข้างมาก (Reg=ค่าเฉลี่ย) ถ่วงน้ำหนัก 1/d • <b>k เล็ก</b>=ไวต่อ noise (Overfit) | <b>k ใหญ่</b>=เรียบไป (Underfit) • ต้องทำ Dummy/One-hot + Normalize ก่อน!</div>
+          <div class="fbox">
+            <b>4 ระยะทาง:</b> • <b>Euclidean (l₂):</b> √(Σ(x₁ᵢ−x₂ᵢ)²) [หน่วยคล้ายกัน] • <b>Manhattan (l₁):</b> Σ|x₁ᵢ−x₂ᵢ| [หน่วยต่างชนิด] • <b>Minkowski:</b> (Σ|x₁ᵢ−x₂ᵢ|ᵖ)¹/ᵖ [p=1→l₁, p=2→l₂] • <b>Hamming:</b> นับจำนวนหลัก Categorical/Bit ที่ต่าง (0100 vs 1110 = 2)
+          </div>
+          <div><b>2) Decision Tree (Supervised, Non-param):</b> เรียนกฎอัตโนมัติ (Reg=ค่าเฉลี่ยในใบ) ข้อดี: ตีความง่าย รับเลข+กลุ่มได้ | ข้อเสีย: <b>Overfit ง่าย, เปราะบาง (Brittle)</b> หยุดด้วย max depth / min samples / pure node</div>
+          <div class="fbox">
+            <b>CART — Gini Impurity:</b> <b>Gini = 1 − Σpᵢ²</b> (2 คลาส: <b>0</b>=บริสุทธิ์, <b>0.5</b>=ปนสุด 50/50) → เลือก <b>Weighted Gini = Σ(nᵥ/N)·Giniᵥ ต่ำสุด!</b><br>
+            <b>ID3 — Entropy &amp; Info Gain:</b> <b>H(S) = −Σpᵢ log₂(pᵢ)</b> (2 คลาส: <b>0</b>=บริสุทธิ์, <b>1</b>=ปนสุด) • <b>IG(S,A) = H(Parent) − Σ(nᵥ/N)·H(Sᵥ)</b> → เลือก <b>IG สูงสุด!</b><br>
+            <span style="color:#475569;">ค่า H เร็ว: (1/2)=1.0 | (3/7)=0.985 | (2/5)=0.971 | (9/14)=0.940 | (2/3)=0.918 | (3/4)=0.811 | (6/7)=0.592</span>
+          </div>
+          <div class="exbox">
+            <b>ตัวอย่าง Gini (บ้าน 10 หลัง: 5 High, 5 Low):</b> Root = 1−(0.5²+0.5²)=<b>0.50</b> → แบ่ง Good (4H,1L): 1−(0.8²+0.2²)=<b>0.32</b>, Not Good (1H,4L): <b>0.32</b> → Weighted Gini = 0.5(0.32)+0.5(0.32) = <b>0.32</b><br>
+            <b>ตัวอย่าง IG (ซื้อไอติม 12: 6Y,6N → H=1.0):</b> แบ่ง Weather: Sunny(3Y,1N→0.811), Cloudy(3Y,1N→0.811), Rainy(0Y,4N→0) → Weighted H = (4/12)(0.811)+(4/12)(0.811)+0 = 0.541 → <b>IG = 1−0.541 = 0.459</b>
+          </div>
+          <div><b>3) Naive Bayes (Parametric, Probabilistic):</b> สมมติฟีเจอร์<b>เป็นอิสระต่อกัน</b> (มักไม่จริงในโลกจริง แต่เทรนเร็วมากกับข้อความใหญ่) • <span class="r">ระวัง Zero-frequency:</span> คำที่ไม่เคยเจอในคลาสทำให้ผลคูณ=0!</div>
+          <div class="fbox">
+            <b>Bayes:</b> P(c|X) = <span class="frac"><span class="n">P(X|c)·P(c)</span><span class="d">P(X)</span></span> ∝ P(c)·Π P(xᵢ|c) &nbsp;[Posterior ∝ Prior × Likelihood] • <b>Normalize:</b> หารด้วยผลรวมทุกคลาส
+          </div>
+          <div class="exbox">
+            <b>ตัวอย่าง Play Golf (Normalized):</b> คะแนนดิบ Yes=0.00529, No=0.02057 (รวม 0.02586) → P(Yes|X)=0.00529/0.02586=<b>0.20 (20%)</b>, P(No|X)=<b>0.80 (80%)</b> → ทาย <b>No</b>
+          </div>
+          <div><b>4) Logistic Regression:</b> งาน <b>Classification</b> (ไม่ใช่ Reg!) ใช้ Sigmoid <b>σ(z) = 1/(1+e⁻ᶻ) ∈ [0,1]</b>, σ(0)=0.5 (ตัดคลาสที่ 0.5; ตัวแปรกลุ่มต้อง <b>One-Hot</b> ก่อน) | <b>5) SVM:</b> หา Hyperplane ขยาย <b>Margin</b> จากจุดใกล้สุด (<b>Support Vectors</b>); ใช้ <b>Kernel Trick</b> (RBF/Poly) ยกมิติแก้ข้อมูลไม่เป็นเส้นตรง; ทน outlier แต่ช้าบนข้อมูลใหญ่</div>
+          <div class="sep"></div>
+          <div><b>6) Clustering (Unsupervised — ไม่มี label):</b></div>
+          <div class="fbox">
+            <b>K-Means (Hard):</b> 1) สุ่ม K จุดศูนย์กลาง 2) จัดกลุ่มจุดใกล้สุด 3) หา Mean ใหม่ 4) จัดกลุ่มซ้ำจนนิ่ง • ย่อค่า <b>WCSS = Σⱼ Σᵢ ‖xᵢ⁽ʲ⁾ − cⱼ‖²</b> • เลือก K ด้วย <b>Elbow Method</b> (จุดหักศอก WCSS) หรือ <b>Silhouette Score</b><br>
+            <b>ตัวเลือกอื่น:</b> <b>K-Modes</b> (Categorical: ฐานนิยม+Hamming) | <b>K-Prototypes</b> (ผสมเลข+กลุ่ม) | <b>Fuzzy C-Means</b> (Soft: อยู่ได้หลายกลุ่มตามน้ำหนัก [0,1])
+          </div>
+          <div class="trap"><b>⚠ ระวัง K-Means:</b> ใช้เฉพาะตัวเลขที่ <b>Normalize แล้ว</b> (ห้ามใช้ One-Hot ตรงๆ), เป็น Non-deterministic (สุ่มเริ่มใหม่ผลเปลี่ยนได้), และ<b>ไม่รับประกันว่าทุกกลุ่มจะขนาดเท่ากัน!</b></div>
+        </div>
+      </div>
+
+      <!-- CH 02 -->
+      <div class="chap grow">
+        <div class="chap-head c-pornchai">
+          <span>02 DATA VISUALIZATION</span>
+          <span class="tag">อ.พรชัย (11/13 พ.ย.)</span>
+        </div>
+        <div class="chap-body">
+          <div><b>Andy Kirk 3 ขั้น:</b> <b>1. Perceiving</b> (เห็นอะไร-ผู้สร้างคุม) → <b>2. Interpreting</b> (แปลว่าอะไร) → <b>3. Comprehending</b> (มีความหมายกับฉันยังไง-ผู้ดูคุม) • บิดา: <i>Playfair</i> (Pie 1801), <i>Tukey</i> (Boxplot &amp; Stem-leaf 1977), <i>Tufte</i> (Sparkline)</div>
+          <div><b>Graph</b> (ลากเส้นฟังก์ชัน) vs <b>Plot</b> (จุดพิกัด) vs <b>Chart</b> (รูปทรง/สัญลักษณ์อื่น <i>รวม Network graph, Tree, Map</i>) • <b>4 Ingredients:</b> Visual Cues + Coord (Cartesian/Polar/Geo: <i>Mercator รักษามุมแต่บิดพื้นที่ขั้วโลก</i>) + Scale (Linear vs <b>Log</b> เน้น % เปลี่ยน/ยืดค่าน้อย) + Context (<b>5W1H</b>)</div>
+          <div class="fbox">
+            <b>ลำดับความแม่นยำ Visual Cues (แม่นสุด → น้อยสุด):</b><br>
+            <b>1. Position &gt; 2. Length &gt; 3. Angle &gt; 4. Direction &gt; 5. Area (2D) &gt; 6. Volume (3D) &gt; 7. Color Saturation &gt; 8. Color Hue</b> (+ Shapes)
+          </div>
+          <div class="trap"><b>⚠ กฎความซื่อตรง:</b> <b>Bar chart แกน Y ต้องเริ่มที่ 0!</b> | <b>Pie</b> อ่านด้วย <b>Angle</b> รวมต้อง=<b>100%</b> | <b>Donut</b> อ่านด้วย <b>Arc length</b> | <b>Infographic</b> (เล่าเรื่องกวาดตาไว) vs <b>Dashboard</b> (Interactive กดกรองสำรวจ)</div>
+          <div class="exbox">
+            <b>Boxplot &amp; Normal Dist.:</b> IQR = Q₃−Q₁, Fences = [Q₁−1.5·IQR, Q₃+1.5·IQR] • <i>Ex:</i> Q₁=10, Q₃=18 → IQR=8, Fences=[−2, 30] → ค่า 35=Outlier! • <b>สัดส่วนบนโค้งปกติ:</b> กล่องกลาง <b>50%</b>, หนวดข้างละ <b>24.65%</b>, <b>Outliers = 0.7% เสมอ</b> (N=100,000 → 700 outliers)
+          </div>
+          <table class="mini">
+            <tr><th style="width:28%;">ชนิดกราฟ</th><th>จุดเด่นและการใช้งานหลัก</th></tr>
+            <tr><td><b>Sankey / Treemap</b></td><td><b>Sankey:</b> ความหนาเส้น=ปริมาณการไหล | <b>Treemap:</b> สี่เหลี่ยมซ้อนลำดับชั้น (พื้นที่=ขนาด, สี=%เปลี่ยน)</td></tr>
+            <tr><td><b>Mosaic / Spine / Sunburst</b></td><td><b>Mosaic:</b> ≥2 ตัวแปรกลุ่ม พื้นที่=จำนวน | <b>Spine:</b> เฉพาะ 2 ตัวแปร แท่งชิด 100% | <b>Sunburst:</b> Pie หลายวงรัศมี</td></tr>
+            <tr><td><b>Violin / Boxenplot</b></td><td><b>Violin:</b> Box+KDE เห็นหลายยอด (Multimodal) | <b>Boxenplot:</b> ซอยครึ่งหางสำหรับข้อมูลใหญ่ (แทน outlier ทับกัน)</td></tr>
+            <tr><td><b>Pareto / Funnel / Waterfall</b></td><td><b>Pareto:</b> แท่งมาก→น้อย + เส้น % สะสม (80/20) | <b>Funnel:</b> หาจุดลูกค้าหลุด | <b>Waterfall:</b> +/- สู่กำไรสุทธิ</td></tr>
+            <tr><td><b>2D Hist / Hexbin / Joint</b></td><td>แก้จุดทับกัน (<b>Overplotting</b>) ใน Scatter ใหญ่ | <b>Jointplot:</b> กราฟกลาง + 2 Marginal | <b>Rug:</b> ขีด 1D ริมแกน</td></tr>
+            <tr><td><b>Strip / Swarm / Cluster</b></td><td><b>Strip:</b> สุ่มขยับจุด (ทับได้) vs <b>Swarm:</b> เรียงไม่ทับเลย (ไม่เหมาะข้อมูลใหญ่) | <b>Cluster map:</b> Heatmap+<b>Dendrogram</b></td></tr>
+            <tr><td><b>Choropleth / Candle / Radar</b></td><td><b>Choropleth:</b> ระบายสีพื้นที่แผนที่ | <b>Candlestick:</b> กล่อง Open-Close ไส้ High-Low (เขียวขึ้น/แดงลง) vs <b>OHLC</b> | <b>Radar:</b> 12 น.ตามเข็ม | <b>Ternary:</b> สัดส่วน 3 ตัวบนสามเหลี่ยม</td></tr>
+          </table>
+          <div><b>Histogram vs Bar:</b> Histogram=ข้อมูลต่อเนื่อง (แท่งติดกัน แบ่ง Bin) vs Bar=ข้อมูลกลุ่ม (มีช่องว่าง) • <b>Granularity:</b> เปลี่ยนความละเอียด (ปี→เดือน→ชม.) ช่วยเปิดเผย Seasonality • <b>Error Bars:</b> เช็คเสมอว่าเป็น SD, SE หรือ 95% CI (กลุ่มเล็ก=Margin of error กว้าง)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 1: Ch 03 & Ch 04 (Aj. Chakarida) -->
+    <div class="col">
+      <!-- CH 03 -->
+      <div class="chap">
+        <div class="chap-head c-eval">
+          <span>03 CLASSIFICATION PERFORMANCE EVALUATION</span>
+          <span class="tag">อ.ชาคริดา • Lec 7</span>
+        </div>
+        <div class="chap-body">
+          <div><b>Induction</b> (เทรนสร้างโมเดล; ข้อมูลชุดเดียวสร้างได้หลาย Tree!) → <b>Deduction</b> (ทำนายบน Test) • <b>Occam's Razor:</b> ถ้า 2 โมเดลแม่นพอกัน ให้เลือก<b>โมเดลที่ซับซ้อนน้อยกว่า</b> • Overfit เกิดได้จาก (1) Noise (2) ข้อมูลน้อยเกินในบางโซน (3) โมเดลซับซ้อนไป</div>
+          <table class="mini">
+            <tr><th>Actual \ Pred</th><th>Pred + (Yes)</th><th>Pred − (No)</th><th>รวมแถว</th></tr>
+            <tr><td><b>Actual + (Yes)</b></td><td><b>TP (a)</b> ถูก</td><td><span class="r"><b>FN (b) Type II Error</b></span> (หลุดโรค!)</td><td>#Pos = TP+FN</td></tr>
+            <tr><td><b>Actual − (No)</b></td><td><span class="r"><b>FP (c) Type I Error</b></span> (เตือนเก้อ)</td><td><b>TN (d)</b> ถูก</td><td>#Neg = FP+TN</td></tr>
+          </table>
+          <div class="fbox">
+            <b>Acc</b> = <span class="frac"><span class="n">TP+TN</span><span class="d">N</span></span> | <b>Err</b> = 1−Acc | <b>Prec</b> = <span class="frac"><span class="n">TP</span><span class="d">TP+FP</span></span> | <b>Rec (Sens/TPR)</b> = <span class="frac"><span class="n">TP</span><span class="d">TP+FN</span></span> | <b>Spec (TNR)</b> = <span class="frac"><span class="n">TN</span><span class="d">TN+FP</span></span><br>
+            <b>FPR (Fall-out)</b> = <span class="frac"><span class="n">FP</span><span class="d">FP+TN</span></span> = 1−Spec | <b>FNR (Miss)</b> = 1−Rec | <b>NPV</b> = <span class="frac"><span class="n">TN</span><span class="d">TN+FN</span></span><br>
+            <b>F₁</b> = <span class="frac"><span class="n">2·P·R</span><span class="d">P+R</span></span> = <span class="frac"><span class="n">2TP</span><span class="d">2TP+FP+FN</span></span> <i>(Harmonic mean ไม่คิด TN!)</i> | <b>Fᵦ</b> = (1+β²)<span class="frac"><span class="n">P·R</span><span class="d">β²P+R</span></span> (<b>F₂</b> เน้น Recall, <b>F₀.₅</b> เน้น Prec)<br>
+            <b>Cost Matrix C(Pred|Actual):</b> <b>Total Cost = a·C(+|+) + b·C(−|+) + c·C(+|−) + d·C(−|−)</b> (ค่าติดลบ=ได้กำไร) | <b>Weighted Acc</b> = (w₁a+w₄d)/(w₁a+w₂b+w₃c+w₄d)
+          </div>
+          <div class="exbox">
+            <b>ตัวอย่างคำนวณครบชุด (N=100: TP=40, FN=10, FP=5, TN=45):</b> Acc=85/100=<b>85%</b>, Err=<b>15%</b>, Prec=40/45=<b>88.9%</b>, Rec=40/50=<b>80%</b>, Spec=45/50=<b>90%</b>, FPR=<b>10%</b>, FNR=<b>20%</b>, NPV=45/55=<b>81.8%</b>, F₁=80/95=<b>84.2%</b><br>
+            <b>ตัวอย่าง Cost Matrix (C(+|+)=−1, C(−|+)=100, C(+|−)=1, C(−|−)=0):</b> M₁(150,40,60,250) Acc 80% Cost=<b>3,910</b> vs M₂(250,45,5,200) Acc 90% Cost=<b>4,255</b> → <b>เลือก M₁ เพราะ Cost ต่ำกว่า!</b><br>
+            <b>Multi-class Iris (16/16, 17/18, 11/11):</b> <b>Micro Acc</b>=44/45=<b>0.9778</b> | <b>Macro Acc</b>=(1+0.944+1)/3=<b>0.9815</b>
+          </div>
+          <table class="mini">
+            <tr><th>Metric</th><th>เหมาะกับโจทย์ธุรกิจแบบใด (Business Alignment)</th></tr>
+            <tr><td><b>Accuracy</b></td><td>คลาสสมดุล &amp; ต้นทุนผิดเท่ากัน (แมว vs หมา 50/50) — <span class="r">ห้ามใช้ถ้าคลาสไม่สมดุล!</span> (9990:10 ทายลบหมดได้ Acc 99.9%)</td></tr>
+            <tr><td><b>Precision / Recall</b></td><td><b>Precision:</b> กลัว FP สูง (เมลงานเข้า Spam) | <b>Recall:</b> กลัว FN สูง (ตรวจคัดกรองมะเร็ง/โรคร้าย)</td></tr>
+            <tr><td><b>F₁ / PR Curve</b></td><td><b>F₁:</b> ข้อมูลไม่สมดุล ต้องการสมดุล P&amp;R (Fraud) | <b>PR Curve:</b> บวกหายากมาก จุดดีสุดมุมขวาบน (1,1)</td></tr>
+            <tr><td><b>ROC-AUC / Log Loss</b></td><td><b>ROC-AUC:</b> วัดการจัดอันดับข้ามทุก Threshold (Credit score) | <b>Log Loss:</b> ลงโทษความมั่นใจที่ทายผิด (DL/พยากรณ์อากาศ)</td></tr>
+          </table>
+          <div><b>ROC &amp; AUC:</b> แกน Y=TPR, แกน X=FPR | <b>(0,1) มุมซ้ายบน</b>=ดีสุด (AUC=1.0), เส้นทแยง=สุ่ม (0.5), ใต้เส้น=แย่กว่าสุ่ม • <b>เกรด AUC:</b> 0.9–1 Exc | 0.8–0.9 Good | 0.7–0.8 Fair | 0.6–0.7 Poor | 0.5–0.6 Failed • <b>กราฟ ROC ตัดกัน:</b> เส้นชันซ้ายดีกว่าที่ FPR ต่ำ, เส้นสูงขวาดีกว่าที่ FPR สูง</div>
+          <div class="fbox">
+            <b>การแบ่งข้อมูล &amp; CV:</b> <b>Train</b> (เรียน weight) / <b>Val</b> (จูน hyperparam + Early Stopping เมื่อ Val loss ต่ำสุด) / <b>Test</b> (วัดครั้งเดียวตอนจบ) • <b>5-Fold CV 9 ขั้น:</b> เก็บ 20% Test → แบ่ง 80% เป็น 5 folds หา hyperparam เฉลี่ยดีสุด → <b>เทรนใหม่บน 80% ทั้งก้อน</b> → วัดผลบน 20% Test • <b>มาตรฐาน: 10-fold Stratified CV</b> (รักษาสัดส่วนคลาสทุก fold) | <b>LOOCV:</b> k=n | <b>Bootstrap:</b> สุ่มใส่คืน
+          </div>
+        </div>
+      </div>
+
+      <!-- CH 04 -->
+      <div class="chap grow">
+        <div class="chap-head c-ai">
+          <span>04 INTRODUCTION TO AI &amp; INTELLIGENT AGENTS</span>
+          <span class="tag">อ.ชาคริดา • Lec 8–9</span>
+        </div>
+        <div class="chap-body">
+          <div><b>3 Core Elements:</b> <span class="k">Algorithms (สมอง) + Data (เชื้อเพลิง) + Compute (เครื่องจักร)</span> • <b>DL ⊂ ML ⊂ AI</b> (DS ทับซ้อน) • <b>Russell &amp; Norvig 2×2:</b> Think/Act × Humanly/Rationally → วิชานี้เน้น <b>Acting Rationally</b> (ขยาย Expected Utility) • <b>Chinese Room (Searle 1980):</b> ทำตามกฎตอบจีนได้แต่ไม่เข้าใจความหมายจริง</div>
+          <div><b>ไทม์ไลน์:</b> <b>1943</b> McCulloch-Pitts | <b>1950</b> Turing Test | <b>1956</b> Dartmouth (McCarthy &amp; Shannon บัญญัติ AI) | <b>1966</b> ELIZA | <b>1973</b> Lighthill &amp; <b>1988–93</b> AI Winters | <b>1980s</b> Expert Sys &amp; <b>1985</b> Fuzzy | <b>1997</b> Deep Blue ชนะ Kasparov | <b>2011</b> Watson | <b>2012</b> AlexNet+GPU | <b>2016</b> AlphaGo | <b>2017</b> Transformer/Libratus | <b>2018</b> Turing Award (Hinton/LeCun/Bengio) | <b>2022</b> ChatGPT | <b>2025–26</b> Agentic AI</div>
+          <div><b>Symbolic AI</b> (1950s–2000s, CPU, กฎ IF-THEN, โปร่งใส) vs <b>Modern AI</b> (GPU/TPU, Vector/Weights, Black Box → เป้าหมาย Glass Box/XAI) • <b>Expert System (3 ส่วน):</b> Knowledge Base + Inference Engine (<b>Forward:</b> Facts→Goal, <b>Backward:</b> Goal→Facts) + UI • <b>Fuzzy Logic:</b> ความจริงต่อเนื่อง <b>μ ∈ [0,1]</b></div>
+          <div><b>ระดับความสามารถ:</b> <b>ANI (Narrow/Weak)</b> งานเฉพาะทาง (OCR, Spam, รถไร้คนขับ, ChatGPT — <span class="r">AI วันนี้ทั้งหมดเป็น ANI!</span>) | <b>AGI (Strong)</b> เทียบเท่ามนุษย์ข้ามงานได้ (ยังไม่มี) | <b>ASI</b> เหนือมนุษย์ (Singularity)</div>
+          <div class="fbox">
+            <b>PEAS:</b> Performance, Environment, Actuators (effectors), Sensors (Agent Function f:P*→A vs Agent Program)<br>
+            <b>7 กฎออกแบบ Agent ตาม Env:</b> Partially obs→<b>Memory/State</b> | Stochastic→<b>Contingencies</b> | Multi-agent→<b>Random</b> | Static→มีเวลาคิด | Continuous→<b>Controller</b> | Unknown physics→<b>Exploration</b> | Unknown perf→สังเกตมนุษย์<br>
+            <b>5 ชนิด Agent:</b> 1) <b>Simple Reflex</b> (Percept ปัจจุบัน+กฎ) 2) <b>Model-based</b> (เก็บ State) 3) <b>Goal-based</b> (วางแผน Goal) 4) <b>Utility-based</b> (ฟังก์ชัน U(s)) 5) <b>Learning</b> (Perf+Critic+Learning+Problem gen)
+          </div>
+          <div><b>Big Data &amp; Compute:</b> <b>4V</b> (Volume, Velocity, Variety, Veracity) | RB=10²⁷, QB=10³⁰ | <b>Warehouse</b> (ตาราง) vs <b>Lake</b> (ดิบ) vs <b>Lakehouse</b> (รวม) | <b>CPU</b> (ทีละตัว) vs <b>GPU</b> (ขนาน-NVIDIA) vs <b>TPU</b> (เมทริกซ์-Google) | <b>Fabless</b> (NVIDIA/Apple/Google) vs <b>Foundry</b> (TSMC 55%+Samsung 15%) vs <b>IDM</b> (Intel) • <b>4 Analytics:</b> Descriptive (อะไร) → Diagnostic (ทำไม) → Predictive (จะเกิดอะไร) → Prescriptive (ควรทำอะไร)</div>
+          <table class="mini">
+            <tr><th>ตัวอย่าง Agent</th><th>ลักษณะ Environment สำคัญ (ข้อสอบออกบ่อย!)</th></tr>
+            <tr><td><b>Chess / Crossword</b></td><td>Fully observable, Deterministic, Static, Discrete (Chess=Multiagent)</td></tr>
+            <tr><td><b>Automated Taxi</b></td><td><b>Partially obs, Multiagent, Stochastic, Dynamic, Continuous</b> (Sensors: กล้อง/เรดาร์/GPS)</td></tr>
+            <tr><td><b>Medical Diagnosis</b></td><td>Partially obs, Stochastic, Dynamic, Continuous (Sensors: คีย์บอร์ดรับอาการ/ผลแล็บ)</td></tr>
+            <tr><td><b>Pac-Man</b></td><td>Partially obs (ไม่เห็นเวลาเม็ดพลังเหลือ), Stochastic (ผี), Dynamic, Discrete</td></tr>
+          </table>
+          <div><b>จุดเด่นมนุษย์ที่ AI ยังสู้ไม่ได้ (Moravec's Paradox):</b> สามัญสำนึก (Common sense), เรียนจากตัวอย่างน้อย (Few-shot), ปรับกลยุทธ์เองเมื่อแผนพัง (Meta-adaptation), เทียบเคียงข้ามเรื่อง (Analogical transfer) และอารมณ์ขัน</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= PAGE 2 (CHAPTERS 05-08) ======================= -->
+<div class="page">
+  <div class="page-header">
+    <span>INT182 FINAL EXAM SHEET • หน้า 2/2 (บทที่ 05–08)</span>
+    <span class="sub">อ.ชาคริดา: AI Search, Machine Learning, Neural Networks &amp; Deep Learning, AI Trends &amp; AI Ethics</span>
+  </div>
+
+  <div class="grid-2">
+    <!-- LEFT COLUMN PAGE 2: Ch 05 & Ch 06 -->
+    <div class="col">
+      <!-- CH 05 -->
+      <div class="chap">
+        <div class="chap-head c-search">
+          <span>05 AI SEARCH &amp; ADVERSARIAL SEARCH</span>
+          <span class="tag">อ.ชาคริดา • Lec 9</span>
+        </div>
+        <div class="chap-body">
+          <div><b>องค์ประกอบ:</b> Initial state, <span class="code">Actions(s)</span>, Transition <span class="code">Result(s,a)</span>, State space (15-puzzle = <b>16!/2</b>), Goal test, Path cost, Optimal solution (ต้นทุนต่ำสุด) • <i>Die Hard (5L,3L→4L):</i> (0,0)→(5,0)→(2,3)→(2,0)→(0,2)→(5,2)→<b>(4,3)</b></div>
+          <div><b><span class="code">node</span> 4 ค่า:</b> <span class="code">state, parent, action, path cost g(n)</span> | <b>Frontier:</b> โหนดรอขยาย | <b>Explored Set:</b> เก็บ state ที่ขยายแล้ว (กันเดินวนซ้ำในกราฟที่มีวัฏจักร!)</div>
+          <table class="mini">
+            <tr><th>อัลกอริทึม</th><th>โครงสร้าง / สูตร</th><th>Complete / Optimal</th><th>หน่วยความจำ &amp; ข้อสังเกต</th></tr>
+            <tr><td><b>DFS (Blind)</b></td><td><b>Stack (LIFO)</b> <span class="code">frontier[-1]</span></td><td>จำกัด✓ อนันต์✕ / <b>ไม่ Optimal</b></td><td><b>ประหยัดแรม O(bm)</b> ลงลึกสุดก่อน</td></tr>
+            <tr><td><b>BFS (Blind)</b></td><td><b>Queue (FIFO)</b> <span class="code">frontier[0]</span></td><td>Complete✓ / <b>Optimal✓</b> (cost เท่า)</td><td><b>เปลืองแรมมาก O(bᵈ)</b> ไล่ทีละชั้น</td></tr>
+            <tr><td><b>Greedy Best-First</b></td><td><b>f(n) = h(n)</b></td><td>ไม่รับประกัน / <b>ไม่ Optimal</b></td><td>เร็วตามฮิวริสติก แต่โดนทางลัดหลอกได้</td></tr>
+            <tr><td><b>A* Search</b></td><td><b>f(n) = g(n) + h(n)</b></td><td>Complete✓ / <b>Optimal✓</b> (ตามเงื่อนไข)</td><td>ดีสุดเมื่อ h(n) Admissible &amp; Consistent</td></tr>
+          </table>
+          <div class="fbox">
+            <b>Manhattan Distance (ข้ามกำแพง):</b> <b>h(n) = |xₙ − x_goal| + |yₙ − y_goal|</b><br>
+            <b>เงื่อนไข 2 ข้อที่ทำให้ A* Optimal:</b> (1) <b>Admissible</b> (Tree): <b>0 ≤ h(n) ≤ h*(n)</b> (ห้ามประเมินเกินระยะจริง!) (2) <b>Consistent</b> (Graph): <b>h(n) ≤ h(n') + c</b>
+          </div>
+          <div class="exbox">
+            <b>ตัวอย่าง Greedy vs A*:</b> โหนด A (g=5, h=2 → f=7) vs โหนด B (g=2, h=4 → f=6) → <b>Greedy</b> เลือก A (h=2 ต่ำกว่า), แต่ <b>A*</b> เลือก <b>B (f=6 &lt; 7)</b>!<br>
+            <b>เช็ค Admissible:</b> ถ้าระยะจริงถึงเป้า h*=8 → h=6 <b>Admissible ✓</b> (6≤8), แต่ h=10 <b>ไม่ Admissible ✕</b> (ประเมินเกินจริง!)
+          </div>
+          <div class="fbox">
+            <b>Adversarial Search (เกมมีคู่แข่ง):</b> • <b>Minimax:</b> <b>MAX</b> เลือกค่าสูงสุด (+1 ชนะ), <b>MIN</b> เลือกต่ำสุด (−1), เสมอ=0 ไล่สลับถึง <span class="code">Terminal(s)</span> คืน <span class="code">Utility(s)</span><br>
+            • <b>Alpha-Beta Pruning:</b> ตัดกิ่งที่แย่กว่าคำตอบที่มีอยู่แล้วทิ้งโดยผลลัพธ์เหมือนเดิม! <i>Ex:</i> MAX ได้กิ่งแรก=<b>4</b> กิ่งสอง (MIN) เจอลูก=<b>3</b> → ทั้งกิ่ง ≤3 &lt; 4 → <b>ตัดลูกที่เหลือของกิ่งสองทิ้งทันที!</b><br>
+            • <b>Depth-Limited Minimax:</b> หมากรุกมี <b>10²⁹⁰⁰⁰</b> ตา (Tic-Tac-Toe 255,168) → หยุดที่ความลึกจำกัดแล้วใช้ <b>Evaluation Function</b> ประเมินแต้มกระดาน
+          </div>
+        </div>
+      </div>
+
+      <!-- CH 06 -->
+      <div class="chap grow">
+        <div class="chap-head c-ml">
+          <span>06 INTRODUCTION TO MACHINE LEARNING</span>
+          <span class="tag">อ.ชาคริดา • Lec 10</span>
+        </div>
+        <div class="chap-body">
+          <div><b>นิยาม:</b> <i>Arthur Samuel (1959)</i> เรียนรู้โดยไม่เขียนกฎตรงๆ | <b>Tom Mitchell (T-P-E):</b> เรียนจากประสบการณ์ <b>E</b> ในงาน <b>T</b> วัดด้วย <b>P</b> แล้ว P ดีขึ้นตาม E • <b>Statistics</b> (ตีความ/รัดกุม) vs <b>ML</b> (ทำนายแม่น/ขยายขนาด/อัตโนมัติ)</div>
+          <div><b>กราฟ Why Now?:</b> เมื่อข้อมูลเพิ่ม → Traditional ML ตันเร็ว (ไม่เก่งภาพ/วิดีโอ), แต่ <b>Large Neural Net (DNN/CNN + GPU 2012)</b> ประสิทธิภาพพุ่งต่อเนื่อง • <i>Industry reality:</i> ลองโมเดลพื้นฐาน (เช่น Logistic Reg #1) ก่อนโดดไป DL เสมอ!</div>
+          <div><b>3 ประเภท ML:</b> <b>1) Supervised</b> (มีครู/เฉลย A→B: Classification ทายกลุ่ม vs Regression ทายเลข) | <b>2) Unsupervised</b> (ไม่มีเฉลย: K-means, Topic Modeling LDA) | <b>3) Reinforcement (RL)</b> (ลองผิดลองถูกด้วย Reward/Penalty)</div>
+          <table class="mini">
+            <tr><th>มิติเทียบ</th><th>Machine Learning (ML)</th><th>Data Science (DS)</th></tr>
+            <tr><td><b>เป้าหมาย / ผลลัพธ์</b></td><td><b>ระบบซอฟต์แวร์อัตโนมัติ</b> รัน Real-time (AI system)</td><td><b>Insights / สไลด์</b> ช่วยธุรกิจตัดสินใจ (มักทำ In-house)</td></tr>
+            <tr><td><b>Workflow 3 ขั้น</b></td><td>1. Collect → 2. Train (วนปรับ) → 3. Deploy &amp; Maintain</td><td>1. Collect → 2. Analyze → 3. Suggest hypotheses/actions</td></tr>
+            <tr><td><b>ตัวอย่างสายงาน</b></td><td>คัดเรซูเม่อัตโนมัติ, แนะนำสินค้า, ตรวจแก้วร้าว, คัด Lead</td><td>ปรับ Sales/Recruiting funnel, <b>A/B Testing</b>, Crop analytics</td></tr>
+          </table>
+          <div><b>เลือกโปรเจกต์ AI:</b> จุดตัด <b>Technical Diligence</b> (AI ทำได้ไหม/ใช้ข้อมูลเท่าไร - AI expert) ∩ <b>Business Diligence</b> (ลดต้นทุน/เพิ่มรายได้ - Domain expert) • เน้นช่วยระดับ <b>Tasks</b> ไม่ใช่แทนทั้ง Jobs • <b>กฎ 1 วินาที:</b> สิ่งที่คนคิดออกใน <b>&lt;1 วิ</b> ใช้ Supervised ML ทำอัตโนมัติได้ดี • <b>ทำได้ยาก:</b> งานซับซ้อนข้อมูลน้อย, ข้อมูลนอกโดเมน (เช่น ท่ามือตำรวจจราจร/ภาพ X-ray แค่ 10 รูปจากตำรา)</div>
+          <div class="trap"><b>⚠ หลุมพรางข้อมูล:</b> 1) <b>ห้ามโยนข้อมูลให้ทีม AI โดยไม่ปรึกษาก่อน</b> 2) <b>Garbage in, garbage out</b> (Missing แฝงในรูป <span class="code">999 / Nil / Null</span>, ค่าผิดปกติ <span class="code">0.001</span>) 3) <b>ห้ามคาดหวัง Accuracy 100%</b> (ข้อจำกัด ML/ข้อมูลน้อย/ป้ายผิด/กำกวม) 4) <b>Data Leakage:</b> ห้ามคำนวณ min/max/mean จากชุด Test มา Normalize ชุด Train!</div>
+          <div class="fbox">
+            <b>Feature Scaling (จำเป็นมากสำหรับ KNN/K-Means/NN — เช่น เงินเดือนหมื่นบาทกลบอายุหลักสิบปี!):</b><br>
+            • <b>Min-Max [0, 1]:</b> x' = <span class="frac"><span class="n">x − x_min</span><span class="d">x_max − x_min</span></span> &nbsp;• <b>Z-score (μ=0, σ=1):</b> z = <span class="frac"><span class="n">x − μ</span><span class="d">σ</span></span>
+          </div>
+          <div class="exbox">
+            <b>ตัวอย่าง Scaling:</b> Min-Max ของ x=40 ในช่วง [20, 70] → (40−20)/(70−20) = <b>0.40</b> | Z-score ของ x=80 (μ=60, σ=10) → (80−60)/10 = <b>+2.0</b>
+          </div>
+          <div><b>k-NN 3 Pitfalls (UofT):</b> 1) <b>Curse of Dimensionality:</b> มิติสูงจุดห่างและระยะเกือบเท่ากันหมด ต้องใช้จุด <b>O((1/ε)ᵈ)</b> (รอดได้ถ้า <b>Intrinsic Dimension</b> ต่ำ!) 2) ไวต่อสเกลหน่วย 3) <b>Lazy Learner:</b> เทรน=0, RAM O(ND), ทำนาย <b>O(ND)+O(N log N)</b> • <b>กฎเลือก k:</b> 1-NN (Voronoi) Overfit, k ใหญ่มาก Underfit → นิยม <b>k &lt; √n</b> จูนบน Validation set</div>
+          <div class="fbox">
+            <b>6 ตัวอย่างคลาสสิก Supervised Learning (Andrew Ng — A → B):</b> Email→Spam(0/1) | Audio→Text transcript | EN→ZH Translation | Ad+User→Click(0/1) | Image+Radar→ตำแหน่งรถอื่น | ภาพมือถือ→Defect(0/1)<br>
+            <b>7 ขั้น ML Workflow:</b> 1) เช็คว่าต้องใช้ ML ไหม → 2) เก็บ/คลีน/EDA → 3) <b>สร้าง Baseline</b> → 4) เลือก Model/Loss/Reg → 5) Optimize → 6) จูน Hyperparameter บน Val → 7) วิเคราะห์ Error วนกลับขั้น 4/2<br>
+            <b>4 ลักษณะบริษัท AI แท้ + Build vs Buy:</b> (1) เก็บข้อมูลเชิงกลยุทธ์ (2) รวมคลังข้อมูลไร้ไซโล (3) อัตโนมัติทั่วองค์กร (4) มีตำแหน่งเฉพาะ (MLE) • <b>ML</b> ทำเองหรือจ้างนอกได้, <b>DS</b> มักทำ <b>In-house</b>, เลี่ยงการสร้างของที่เป็นมาตรฐานตลาดอยู่แล้ว
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 2: Ch 07 & Ch 08 -->
+    <div class="col">
+      <!-- CH 07 -->
+      <div class="chap grow">
+        <div class="chap-head c-nn">
+          <span>07 NEURAL NETWORKS &amp; DEEP LEARNING</span>
+          <span class="tag">อ.ชาคริดา • Lec 11–12</span>
+        </div>
+        <div class="chap-body">
+          <div><b>ชีวภาพ ↔ Perceptron (Rosenblatt 1957):</b> <b>Dendrite</b>=Input (xᵢ) | <b>Synapse</b>=Weight (wᵢ) | <b>Soma</b>=Sum (Σ) | <b>Firing Threshold</b>=Activation (f) | <b>Axon</b>=Output (y) | <b>Inter-neural (+/−)</b>=<b>Bias (b)</b> (เลื่อนกราฟซ้าย-ขวา)</div>
+          <div class="fbox">
+            <b>Single Neuron:</b> <b>z = Σ(wᵢxᵢ) + b</b>, <b>y = f(z)</b> • <b>3 ขั้น BPNN:</b> Forward Pass → คำนวณ Error → Backward Pass ปรับ w<br>
+            <b>Loss:</b> <b>SSE = Σ(yᵢ−ŷᵢ)²</b>, <b>MSE = (1/N)·SSE</b> (Reg) | <b>Binary CE: −[y·ln(ŷ)+(1−y)·ln(1−ŷ)]</b> (Clf) | <b>CCE:</b> −(1/N)ΣΣy·log(ŷ)<br>
+            <b>Gradient Descent:</b> <b>θ_new = θ_old − α · (∂R/∂θ)</b> [α=Learning rate; Optimizers: SGD, RMSProp, Adam] • <b>Iter/Epoch = N / BatchSize</b>
+          </div>
+          <div class="exbox">
+            <b>ตัวอย่าง Neuron:</b> x=[2,1], w=[1,−2], b=−1 → z=2(1)+1(−2)−1=<b>−1</b> → ผ่าน <b>ReLU</b> max(0,−1)=<b>0</b><br>
+            <b>ตัวอย่าง SSE (กล้องสด Lec 11):</b> จริง y=[64,77,67,71], ทาย ŷ=[67,60,60,70] → e=[−3,17,7,1] → <b>SSE</b>=9+289+49+1=<b>348</b>, <b>MSE</b>=348/4=<b>87</b><br>
+            <b>ตัวอย่าง GD &amp; Epoch:</b> w=0.5, α=0.1, grad=2 → w_new=0.5−0.1(2)=<b>0.3</b> | N=55,000, Batch=100 → <b>550 iterations/epoch</b>
+          </div>
+          <div class="trap"><b>⚠ XOR &amp; Linear Collapse:</b> Perceptron ชั้นเดียว (0 hidden) แบ่งได้แค่ <b>1 เส้นตรง</b> แก้ <b>XOR ไม่ได้</b> (Minsky &amp; Papert 1969) → แก้ด้วย <b>MLP (≥1 Hidden + Non-linear + Backprop 1986)</b> • <b>ถ้าใช้ Linear Activation ทุกชั้น จะยุบเหลือเส้นตรงเดียว Y = W_eff·x + b!</b></div>
+          <table class="mini">
+            <tr><th>Activation</th><th>สูตร / ช่วงค่า</th><th>หน้าที่หลัก</th></tr>
+            <tr><td><b>Sigmoid / Tanh</b></td><td>1/(1+e⁻ᶻ) ∈ (0,1) | tanh ∈ (−1,1)</td><td><b>Sigmoid: Output Binary</b> (σ(0)=0.5) | <b>Tanh:</b> zero-centered</td></tr>
+            <tr><td><b>ReLU / Softplus</b></td><td>max(0,z) ∈ [0,∞) | ln(1+eᶻ)</td><td><b>ReLU: Default Hidden</b> (เร็ว, ลด vanishing) | Softplus: ReLU เรียบ</td></tr>
+            <tr><td><b>Softmax / Linear</b></td><td>eᶻⁱ/Σeᶻʲ (รวม=1) | φ(z)=z</td><td><b>Softmax: Output Multi-class</b> (เช่น [0.7,0.2,0.1]) | <b>Linear: Output Reg</b></td></tr>
+          </table>
+          <div><b>สถาปัตยกรรม DL (Auto feature extraction: Pixels→Edges→Parts→Face):</b> • <b>CNN</b> (⊂ DNN ภาพ: <b>Local Receptive Field + Weight Sharing + MaxPool</b>, Translational invariance) • <b>RNN/LSTM/GRU</b> (ลำดับ/ข้อความ: Feedback memory, เทรนด้วย BPTT) • <b>Autoencoder/VAE</b> (Encoder→Bottleneck→Decoder ลดมิติ/ลบ Noise/GenAI) • <b>GANs</b> (Generator แข่งหลอก Discriminator) • <b>Transformer</b> (Vaswani 2017: <b>Attention</b> ขนานกันหมดไม่ใช้ RNN/CNN: T5, BERT, GPT, ViT) • <b>Diffusion</b> (เติม Noise → ลบ Noise ~100 ขั้น) • <b>GNN</b> (กราฟ/โมเลกุล)</div>
+          <div class="fbox">
+            <b>อ่านกราฟ Loss 4 แบบ &amp; Regularization:</b> 1) <span class="code">val &gt; train</span> นิดๆ ลงต่ำคู่ = <b>Good fit</b> | 2) <span class="code">val &gt;&gt; train</span> ถ่างห่าง = <b>Overfitting</b> (แก้: Early Stopping, <b>L1</b> ดัน w=0 ตัดฟีเจอร์, <b>L2</b> บีบ w เล็กนุ่มนวล, Dropout) | 3) สูงคู่ = <b>Underfit</b> | 4) <span class="code">val &lt; train</span> = เช็ค Leakage หรือผล Training Reg<br>
+            <b>ข้อจำกัด NN:</b> ไม่รู้เหตุ-ผล (แค่สหสัมพันธ์), หิวข้อมูลสะอาดมาก, เทรนแพง, เพิ่มคลาสต้องเทรนใหม่ (Foundation models ช่วยลดข้อจำกัดนี้)
+          </div>
+        </div>
+      </div>
+
+      <!-- CH 08 -->
+      <div class="chap">
+        <div class="chap-head c-ethics">
+          <span>08 AI TRENDS, GENERATIVE AI &amp; AI ETHICS</span>
+          <span class="tag">อ.ชาคริดา • Lec 12</span>
+        </div>
+        <div class="chap-body">
+          <div><b>GenAI Pipeline:</b> Prompt → <b>Tokenization</b> (<b>1 token ≈ 0.75 words</b>) → Transformer → <b>Next-token prediction</b> → Output • <b>Stanford HAI Index:</b> โมเดลทำ MMLU &gt;60% เล็กลง &gt;140 เท่า (PaLM 540B→Phi-3 3.8B), ช่องว่าง US–จีนแคบลง</div>
+          <table class="mini">
+            <tr><th>LLM</th><th>Generative AI</th><th>AI Agents</th><th>Agentic AI (#1 Trend 2026)</th></tr>
+            <tr><td>ทำนายข้อความเชิงสถิติ</td><td>สร้างสื่อหลายแบบ (ข้อความ/ภาพ/วิดีโอ)</td><td>ทำงานตามเป้าโดยเรียกใช้ Tools/APIs</td><td>วางแผนหลายขั้น ปรับตัว ทำงานร่วมกันอัตโนมัติ</td></tr>
+          </table>
+          <div><b>Prompting &amp; 5 ข้อจำกัด LLM (Andrew Ng):</b> <b>Task + Context + Constraints</b> (ทดสอบแบบ <i>เด็กจบใหม่: ไม่มีเน็ต, ไม่รู้ข้อมูลลับบริษัท, ไม่จำงานเก่า</i>) • <b>5 ข้อจำกัด:</b> 1) Knowledge Cutoff 2) <b>Hallucination</b> (ข้อมูลน้อย/สกปรก/ขาดบริบท/ขาดข้อจำกัด) 3) Context limit (input+output) 4) <b>ไม่เหมาะกับตาราง CSV</b> (ใช้ Supervised ML แทน!) 5) Bias &amp; Toxicity • Rollout แชตบอตปลอดภัย: Internal → Human-in-the-loop → ลูกค้าจริง</div>
+          <div class="fbox">
+            <b>AI Ethics vs AI Governance:</b> <b>Ethics</b> = ควรทำอะไร (Principles → <b>Direction</b>) | <b>Governance</b> = ทำให้เกิดจริงอย่างไร (Policies/Tests/Audits → <b>Repeatability</b>) • <b>DS Ethics:</b> เคารพสัญญา <b>NDA</b><br>
+            <b>AI Incidents (6,000+ เคส):</b> ภาค <b>Info &amp; Comm #1 (33.9%)</b>, ขนส่ง 12.1%; แกนอคติ: Race 19.8%, Sex 9.6% • เคสจริง: อัลกอริทึมตัดชั่วโมงดูแลผู้พิการ (#603), หุ่นยนต์ตกบันไดเลื่อน (#134), Uber ชนคนจูงจักรยาน (2018)
+          </div>
+          <div><b>8 AI Biases:</b> Sampling (ไม่เป็นตัวแทน), Algorithmic, Confirmation, Measurement, Generative, Reporting, <b>Automation</b> (หลงเชื่อ AI ไม่ตรวจ), Group • <b>7 วิธีลดอคติ:</b> Detect, Debias, Diverse data, Audits, XAI, Ethical practice, <b>RLHF</b></div>
+          <div><b>กรอบมาตรฐาน:</b> <b>UN</b> 11 ข้อ | <b>ACM Code</b> (<i>"Public good is primary"</i> + 2.5 เฝ้าระวัง ML หลัง deploy) | <b>ไทย 6 ข้อ</b> (แข่งขันยั่งยืน, กฎหมาย/สากล, โปร่งใสรับผิดชอบ, มั่นคงปลอดภัย/ส่วนตัว, เป็นธรรมเท่าเทียม, น่าเชื่อถือ) | <b>EU HLEG</b> (Regulation), <b>OECD</b> (Observatory), <b>IEEE</b> (Standards)</div>
+          <div class="exbox">
+            <b>Prof. Virginia Dignum — Responsible AI:</b> AI = <b>Socio-Technical System</b> มี 3 คุณสมบัติ (<b>Adaptability, Interaction, Autonomy</b>) • <b>"AI ไม่ใช่ปัญญาจริง!"</b> (ขาดสามัญสำนึก แพ้ Adversarial: Panda→Gibbon, ป้าย STOP→45mph; Endorsement ≠ Compliance)<br>
+            • <b>3 แกนตัดสินใจ:</b> <b>Morally acceptable · Socially accepted · Legally allowed</b><br>
+            • <b>Ethics IN Design = ART</b> (<b>A</b>ccountability, <b>R</b>esponsibility, <b>T</b>ransparency) | <b>BY Design:</b> Values↔Norms↔Functionalities &amp; <b>Glass Box</b> (Doing the right thing + Doing it right) | <b>FOR Design:</b> จรรยาบรรณ/ใบรับรองคนสร้าง → <b>"WE ARE RESPONSIBLE"</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
