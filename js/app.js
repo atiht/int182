@@ -7,7 +7,8 @@
     bookmarks: [],
     mistakes: [],
     masteredCards: [],
-    examHistory: []
+    examHistory: [],
+    seenMockIds: []
   };
 
   let state = loadState();
@@ -15,12 +16,15 @@
 
   // Quiz state
   let quizSubMode = "practice"; // "practice" | "mock" | "mistakes"
+  let quizLang = "th"; // "th" | "en" | "mix"
   let practiceFilter = "all";
+  let practiceDifficulty = "all"; // "all" | "easy" | "medium" | "hard"
   let practiceShuffle = false;
   let practiceList = [];
   let practiceAnswers = {};
 
   // Mock exam state
+  let mockDifficulty = "all"; // "all" | "hard"
   let mockExam = null;
 
   // Flashcards state
@@ -48,8 +52,18 @@
     return (window.STUDY_MODULES || []).slice().sort((a, b) => a.order - b.order);
   }
 
-  function getQuizBank() {
-    return window.QUIZ_BANK || [];
+  function getAllQuestions() {
+    const th = (window.QUIZ_BANK || []).map((q) => (q.lang ? q : { ...q, lang: "th" }));
+    const en = (window.QUIZ_BANK_EN || []).map((q) => (q.lang ? q : { ...q, lang: "en" }));
+    return [...th, ...en];
+  }
+
+  function getQuizBank(lang = quizLang) {
+    const th = (window.QUIZ_BANK || []).map((q) => (q.lang ? q : { ...q, lang: "th" }));
+    const en = (window.QUIZ_BANK_EN || []).map((q) => (q.lang ? q : { ...q, lang: "en" }));
+    if (lang === "en") return en;
+    if (lang === "mix") return [...th, ...en];
+    return th;
   }
 
   function renderMath(el) {
@@ -112,7 +126,7 @@
 
     const mainItems = [
       { id: "dashboard", icon: "🏠", label: "ภาพรวม" },
-      { id: "quiz", icon: "🎯", label: "ทำโจทย์", count: getQuizBank().length },
+      { id: "quiz", icon: "🎯", label: "ทำโจทย์", count: getAllQuestions().length },
       { id: "calculators", icon: "🧮", label: "คำนวณสูตร" },
       { id: "flashcards", icon: "🃏", label: "Flashcards", count: (window.FLASHCARDS || []).length },
       { id: "cheatsheet", icon: "🖨️", label: "โพย A4" },
@@ -195,7 +209,7 @@
   /* ===================== 1. DASHBOARD ===================== */
   function renderDashboard(wrap) {
     const modules = getModules();
-    const qBank = getQuizBank();
+    const qBank = getAllQuestions();
     const lastExam = state.examHistory[state.examHistory.length - 1];
 
     wrap.innerHTML = `
@@ -424,41 +438,72 @@
   function buildPracticeList() {
     const bank = getQuizBank();
     let filtered = bank;
-    if (practiceFilter === "chakarida") filtered = bank.filter((q) => q.instructor === "chakarida");
-    else if (practiceFilter === "pornchai") filtered = bank.filter((q) => q.instructor === "pornchai");
-    else if (practiceFilter !== "all") filtered = bank.filter((q) => q.moduleId === practiceFilter);
+    if (practiceFilter === "chakarida") filtered = filtered.filter((q) => q.instructor === "chakarida");
+    else if (practiceFilter === "pornchai") filtered = filtered.filter((q) => q.instructor === "pornchai");
+    else if (practiceFilter !== "all") filtered = filtered.filter((q) => q.moduleId === practiceFilter);
+    if (practiceDifficulty !== "all") {
+      filtered = filtered.filter((q) => (q.difficulty || "medium") === practiceDifficulty);
+    }
     practiceList = practiceShuffle ? shuffleArray(filtered) : filtered.slice();
+  }
+
+  function prioritizePool(pool, seenSet) {
+    const diffRank = (q) => {
+      if (mockDifficulty !== "hard") return 0;
+      return q.difficulty === "hard" ? 0 : q.difficulty === "medium" ? 1 : 2;
+    };
+    const unseen = shuffleArray(pool.filter((q) => !seenSet.has(q.id))).sort((a, b) => diffRank(a) - diffRank(b));
+    const seen = shuffleArray(pool.filter((q) => seenSet.has(q.id))).sort((a, b) => diffRank(a) - diffRank(b));
+    return [...unseen, ...seen];
   }
 
   function startNewMockExam() {
     if (mockExam && mockExam.timerId) clearInterval(mockExam.timerId);
     const bank = getQuizBank();
+    let seenSet = new Set(state.seenMockIds || []);
+    const unseenInBank = bank.filter((q) => !seenSet.has(q.id)).length;
+    if (unseenInBank === 0 && bank.length > 0) {
+      // Reset seen tracking for this bank once all questions have been cycled
+      const bankIds = new Set(bank.map((q) => q.id));
+      state.seenMockIds = (state.seenMockIds || []).filter((id) => !bankIds.has(id));
+      seenSet = new Set(state.seenMockIds);
+    }
+
     const chakMods = ["m1", "m2", "m3", "m4", "m5", "m6"];
     let chakPicked = [];
     let chakRemainder = [];
     chakMods.forEach((mid) => {
-      const pool = shuffleArray(bank.filter((q) => q.moduleId === mid));
+      const pool = prioritizePool(bank.filter((q) => q.moduleId === mid), seenSet);
       chakPicked.push(...pool.slice(0, 8));
       chakRemainder.push(...pool.slice(8));
     });
-    chakPicked.push(...shuffleArray(chakRemainder).slice(0, 50 - chakPicked.length));
+    const remSorted = prioritizePool(chakRemainder, seenSet);
+    chakPicked.push(...remSorted.slice(0, 50 - chakPicked.length));
     if (chakPicked.length < 50) {
       const ids = new Set(chakPicked.map((q) => q.id));
-      chakPicked.push(...shuffleArray(bank.filter((q) => q.instructor === "chakarida" && !ids.has(q.id))).slice(0, 50 - chakPicked.length));
+      const extra = prioritizePool(bank.filter((q) => q.instructor === "chakarida" && !ids.has(q.id)), seenSet);
+      chakPicked.push(...extra.slice(0, 50 - chakPicked.length));
     }
 
-    const m7Pool = shuffleArray(bank.filter((q) => q.moduleId === "m7"));
-    const m8Pool = shuffleArray(bank.filter((q) => q.moduleId === "m8"));
+    const m7Pool = prioritizePool(bank.filter((q) => q.moduleId === "m7"), seenSet);
+    const m8Pool = prioritizePool(bank.filter((q) => q.moduleId === "m8"), seenSet);
     let pornPicked = [...m7Pool.slice(0, 5), ...m8Pool.slice(0, 5)];
     if (pornPicked.length < 10) {
       const ids = new Set(pornPicked.map((q) => q.id));
-      pornPicked.push(...shuffleArray(bank.filter((q) => q.instructor === "pornchai" && !ids.has(q.id))).slice(0, 10 - pornPicked.length));
+      const extra = prioritizePool(bank.filter((q) => q.instructor === "pornchai" && !ids.has(q.id)), seenSet);
+      pornPicked.push(...extra.slice(0, 10 - pornPicked.length));
     }
 
     const questions = [...shuffleArray(chakPicked), ...shuffleArray(pornPicked)];
+    const freshCount = questions.filter((q) => !seenSet.has(q.id)).length;
+    questions.forEach((q) => seenSet.add(q.id));
+    state.seenMockIds = Array.from(seenSet);
+    saveState();
 
     mockExam = {
       questions,
+      lang: quizLang,
+      freshCount,
       answers: {},
       flags: {},
       remainingSec: 120 * 60,
@@ -515,15 +560,29 @@
     const modMap = Object.fromEntries(modules.map((m) => [m.id, m]));
 
     const tabsHtml = `
-      <div class="seg-tabs">
-        <button class="seg-tab ${quizSubMode === "practice" ? "active" : ""}" id="qmode-practice">ฝึกแยกบท</button>
-        <button class="seg-tab ${quizSubMode === "mock" ? "active" : ""}" id="qmode-mock">สอบจำลอง 60 ข้อ</button>
-        <button class="seg-tab ${quizSubMode === "mistakes" ? "active" : ""}" id="qmode-mistakes">ข้อที่ผิด (${state.mistakes.length})</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="seg-tabs">
+          <button class="seg-tab ${quizSubMode === "practice" ? "active" : ""}" id="qmode-practice">ฝึกแยกบท</button>
+          <button class="seg-tab ${quizSubMode === "mock" ? "active" : ""}" id="qmode-mock">สอบจำลอง 60 ข้อ</button>
+          <button class="seg-tab ${quizSubMode === "mistakes" ? "active" : ""}" id="qmode-mistakes">ข้อที่ผิด (${state.mistakes.length})</button>
+        </div>
+        ${
+          quizSubMode !== "mistakes"
+            ? `<div class="seg-tabs" title="เลือกภาษาข้อสอบ">
+                <button class="seg-tab ${quizLang === "th" ? "active" : ""}" id="qlang-th">🇹🇭 ไทย</button>
+                <button class="seg-tab ${quizLang === "en" ? "active" : ""}" id="qlang-en">🇬🇧 ENG</button>
+                <button class="seg-tab ${quizLang === "mix" ? "active" : ""}" id="qlang-mix">🔀 ผสม</button>
+              </div>`
+            : ""
+        }
       </div>
     `;
 
     if (quizSubMode === "practice") {
-      if (practiceList.length === 0) buildPracticeList();
+      buildPracticeList();
+      const curBank = getQuizBank();
+      const chakLen = curBank.filter((q) => q.instructor === "chakarida").length;
+      const pornLen = curBank.filter((q) => q.instructor === "pornchai").length;
       const answeredCount = practiceList.filter((q) => practiceAnswers[q.id] !== undefined).length;
       const correctCount = practiceList.filter((q) => practiceAnswers[q.id] === q.answerIndex).length;
 
@@ -532,10 +591,16 @@
           ${tabsHtml}
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select class="select-input" id="practice-filter-sel">
-              <option value="all" ${practiceFilter === "all" ? "selected" : ""}>ทุกบท (${getQuizBank().length})</option>
-              <option value="chakarida" ${practiceFilter === "chakarida" ? "selected" : ""}>อ.ชาคริดา (72)</option>
-              <option value="pornchai" ${practiceFilter === "pornchai" ? "selected" : ""}>อ.พรชัย (24)</option>
+              <option value="all" ${practiceFilter === "all" ? "selected" : ""}>ทุกบท (${curBank.length})</option>
+              <option value="chakarida" ${practiceFilter === "chakarida" ? "selected" : ""}>อ.ชาคริดา (${chakLen})</option>
+              <option value="pornchai" ${practiceFilter === "pornchai" ? "selected" : ""}>อ.พรชัย (${pornLen})</option>
               ${modules.map((m) => `<option value="${m.id}" ${practiceFilter === m.id ? "selected" : ""}>${m.code}: ${m.title}</option>`).join("")}
+            </select>
+            <select class="select-input" id="practice-diff-sel" title="ระดับความยาก">
+              <option value="all" ${practiceDifficulty === "all" ? "selected" : ""}>ทุกระดับ</option>
+              <option value="easy" ${practiceDifficulty === "easy" ? "selected" : ""}>Easy</option>
+              <option value="medium" ${practiceDifficulty === "medium" ? "selected" : ""}>Medium</option>
+              <option value="hard" ${practiceDifficulty === "hard" ? "selected" : ""}>Hard</option>
             </select>
             <button class="btn sm ghost" id="practice-shuffle-btn" title="สุ่มลำดับ">🔀</button>
             <button class="btn sm ghost" id="practice-reset-btn" title="เริ่มใหม่">↺</button>
@@ -543,23 +608,31 @@
           </div>
         </div>
 
-        ${practiceList
-          .map((q, idx) => renderSingleQuestionCard(q, idx + 1, modMap[q.moduleId], practiceAnswers[q.id], practiceAnswers[q.id] !== undefined, false, false))
-          .join("")}
+        ${
+          practiceList.length === 0
+            ? `<div class="study-section" style="text-align:center;padding:36px;color:var(--muted);">ไม่มีข้อสอบในตัวกรองนี้ ลองเลือก "ทุกระดับ"</div>`
+            : practiceList
+                .map((q, idx) => renderSingleQuestionCard(q, idx + 1, modMap[q.moduleId], practiceAnswers[q.id], practiceAnswers[q.id] !== undefined, false, false))
+                .join("")
+        }
       `;
 
       bindModeTabs();
       document.getElementById("practice-filter-sel").onchange = (e) => {
         practiceFilter = e.target.value;
         practiceAnswers = {};
-        buildPracticeList();
+        renderQuizView(wrap);
+        renderMath(wrap);
+      };
+      document.getElementById("practice-diff-sel").onchange = (e) => {
+        practiceDifficulty = e.target.value;
+        practiceAnswers = {};
         renderQuizView(wrap);
         renderMath(wrap);
       };
       document.getElementById("practice-shuffle-btn").onclick = () => {
         practiceShuffle = true;
         practiceAnswers = {};
-        buildPracticeList();
         renderQuizView(wrap);
         renderMath(wrap);
       };
@@ -586,19 +659,28 @@
       });
     } else if (quizSubMode === "mock") {
       if (!mockExam) {
+        const langLabel = quizLang === "en" ? "🇬🇧 English Exam (72 ข้อในคลัง)" : quizLang === "mix" ? "🔀 ผสม TH+EN (168 ข้อในคลัง)" : "🇹🇭 ภาษาไทย (96 ข้อในคลัง)";
         wrap.innerHTML = `
           <div class="toolbar-row">${tabsHtml}</div>
-          <div class="study-section" style="text-align:center;padding:42px 24px;">
+          <div class="study-section" style="text-align:center;padding:40px 24px;">
             <h2 style="margin:0 0 12px;">จำลองสอบปลายภาค INT182</h2>
-            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px;">
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+              <span class="pill">${langLabel}</span>
               <span class="pill chakarida">อ.ชาคริดา 50 ข้อ</span>
               <span class="pill pornchai">อ.พรชัย 10 ข้อ</span>
               <span class="pill amber">120 นาที</span>
             </div>
-            <button class="btn primary" id="launch-mock-now">เริ่มสอบ 60 ข้อ</button>
+            <div style="display:flex;justify-content:center;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap;">
+              <select class="select-input" id="mock-diff-sel">
+                <option value="all" ${mockDifficulty === "all" ? "selected" : ""}>คละระดับความยาก (สุ่มข้อใหม่ก่อน)</option>
+                <option value="hard" ${mockDifficulty === "hard" ? "selected" : ""}>เน้นปานกลาง–ยาก (Hard/Med ก่อน)</option>
+              </select>
+              <button class="btn primary" id="launch-mock-now">เริ่มสอบ 60 ข้อ</button>
+            </div>
           </div>
         `;
         bindModeTabs();
+        document.getElementById("mock-diff-sel").onchange = (e) => { mockDifficulty = e.target.value; };
         document.getElementById("launch-mock-now").onclick = () => {
           startNewMockExam();
           renderQuizView(wrap);
@@ -617,9 +699,11 @@
       wrap.innerHTML = `
         <div class="toolbar-row">${tabsHtml}</div>
         <div class="exam-sticky-bar">
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             <span class="timer-badge" id="mock-timer-text">${formatTime(mockExam.remainingSec)}</span>
             <span class="pill">${answeredCount}/${mockExam.questions.length}</span>
+            <span class="pill">${mockExam.lang === "en" ? "🇬🇧 ENG" : mockExam.lang === "mix" ? "🔀 TH+EN" : "🇹🇭 TH"}</span>
+            <span class="pill pornchai" title="จำนวนข้อที่ยังไม่เคยเจอในรอบก่อนหน้า">ข้อใหม่ ${mockExam.freshCount}/${mockExam.questions.length}</span>
             ${flagCount ? `<span class="pill amber">🚩 ${flagCount}</span>` : ""}
           </div>
           <div style="display:flex;gap:8px;">
@@ -739,7 +823,7 @@
         };
       });
     } else if (quizSubMode === "mistakes") {
-      const mistakeQs = getQuizBank().filter((q) => state.mistakes.includes(q.id));
+      const mistakeQs = getAllQuestions().filter((q) => state.mistakes.includes(q.id));
       wrap.innerHTML = `
         <div class="toolbar-row">
           ${tabsHtml}
@@ -822,18 +906,37 @@
         renderQuizView(wrap);
         renderMath(wrap);
       };
+      ["th", "en", "mix"].forEach((langKey) => {
+        const el = document.getElementById(`qlang-${langKey}`);
+        if (!el) return;
+        el.onclick = () => {
+          if (quizLang === langKey) return;
+          quizLang = langKey;
+          practiceAnswers = {};
+          if (mockExam && mockExam.lang !== langKey) {
+            if (mockExam.timerId) clearInterval(mockExam.timerId);
+            mockExam = null;
+          }
+          renderQuizView(wrap);
+          renderMath(wrap);
+        };
+      });
     }
   }
 
   function renderSingleQuestionCard(q, num, mod, selectedIdx, revealAnswer, isMock, isFlagged) {
     const letters = ["A", "B", "C", "D"];
     const isRight = selectedIdx === q.answerIndex;
+    const diffLabel = q.difficulty === "hard" ? "Hard" : q.difficulty === "easy" ? "Easy" : "Med";
+    const diffColor = q.difficulty === "hard" ? "var(--rose)" : q.difficulty === "easy" ? "var(--teal)" : "var(--amber)";
     return `
       <div class="q-card" id="${isMock ? `mock-q-${num}` : `q-${q.id}`}">
         <div class="q-meta">
           <div class="q-meta-left">
             <span class="pill ${q.instructor}">#${num}</span>
             <span>${mod ? mod.code : q.moduleId}</span>
+            <span style="font-size:11px;font-weight:700;color:${diffColor};">${diffLabel}</span>
+            ${q.lang === "en" ? `<span style="font-size:11px;font-weight:700;color:var(--accent);">EN</span>` : ""}
           </div>
           ${
             isMock && !revealAnswer
